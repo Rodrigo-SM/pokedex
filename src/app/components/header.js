@@ -48,12 +48,12 @@ export function Header() {
                 </Link>
               </li>
               <li>
-                <Link href="pokemon" className="itensTopo" id="dos">
+                <Link href="/pokemon" className="itensTopo" id="dos">
                   POKEMONS
                 </Link>
               </li>
               <li>
-                <Link href="news" className="itensTopo" id="tres">
+                <Link href="/news" className="itensTopo" id="tres">
                   NEWS
                 </Link>
               </li>
