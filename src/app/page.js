@@ -16,7 +16,6 @@ export default function Home() {
  
 
     <img src='pikachu.png'
-    style={{marginLeft:"40%", marginTop:"8%", height:"20rem"}}
     />
 
 

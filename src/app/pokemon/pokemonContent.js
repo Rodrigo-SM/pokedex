@@ -50,31 +50,32 @@ export default function PokemonContent() {
 
   return (
     <div className="Card1">
-      <img src="pokedex.png" id="img2" alt="pokedex" />
+  <div id="img2-container">
+    <img src="pokedex.png" id="img2" alt="pokedex" />
 
-      {/* ✅ Sprite do Pokémon via PokéAPI */}
-     <img
-  id="imgpoke"
-  src={pokemon?.sprites?.front_default || null}
-  alt={pokemon?.name ?? "pokemon"}
-/>
 
-      {/* ✅ className em JSX, não class */}
-      <h1 className="pokemon__data" id="sub">
-        <span className="pokemon__number">
-          {pokemon ? `#${String(pokemon.id).padStart(3, "0")}` : ""}
-        </span>{" "}
-        -{" "}
-        <span className="pokemon__name">
-          {pokemon?.name ?? ""}
-        </span>
-      </h1>
+   
+    <img
+      id="imgpoke"
+      src={pokemon?.sprites?.front_default || null}
+      alt={pokemon?.name ?? "pokemon"}
+    />
 
-      <div className="buttons">
-        <button className="button btn-prev" onClick={handlePrev}>Prev &lt;</button>
-        {/* ✅ Corrigido: handleNext em vez de handlePrev */}
-        <button className="button btn-next" onClick={handleNext}>Next &gt;</button>
-      </div>
+    <h1 className="pokemon__data" id="sub">
+      <span className="pokemon__number">
+        {pokemon ? `#${String(pokemon.id).padStart(3, "0")}` : ""}
+      </span>{" "}
+      -{" "}
+      <span className="pokemon__name">
+        {pokemon?.name ?? ""}
+      </span>
+    </h1>
+
+    <div className="buttons">
+      <button className="button btn-prev" onClick={handlePrev}>Prev &lt;</button>
+      <button className="button btn-next" onClick={handleNext}>Next &gt;</button>
     </div>
+  </div>
+</div>
   )
 }

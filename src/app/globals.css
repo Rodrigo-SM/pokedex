@@ -3,7 +3,6 @@
   padding: 0;
   margin: 0;
   text-decoration: none;
-  
 }
 
 body {
@@ -12,7 +11,7 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   min-height: 100vh;
- font-family: Pokemonfonte;
+  font-family: Pokemonfonte;
 }
 
 @font-face {
@@ -20,156 +19,230 @@ body {
   src: url('/fontes/fonteclasica.ttf') format('truetype');
 }
 
-@font-face{
+@font-face {
   font-family: 'pokefonte2';
   src: url('/fontes/pokefonte2.ttf') format('truetype');
 }
 
-
 @media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+  html { color-scheme: dark; }
 }
+
+/* ── NAVBAR ── */
 #navbar {
   display: flex;
-  justify-content: space-between; /* separa esquerda e direita */
+  justify-content: space-between;
   align-items: center;
   list-style: none;
   background-color: #d61717;
-  padding: 1rem 2rem;
-  min-width: 100vw;
+  padding: 0.75rem 1.5rem;
+  width: 100%; /* era min-width: 100vw — causava scroll horizontal */
+  flex-wrap: wrap; /* itens quebram linha em telas pequenas */
+  gap: 0.5rem;
 }
 
 #menu {
   display: flex;
-  gap: 1rem; /* menos espaço entre links */
-  font-size: clamp(12px, 2vw, 24px); /* diminui proporcionalmente */
+  gap: 0.5rem;
+  font-size: clamp(12px, 2vw, 24px);
   align-items: center;
+  flex-wrap: wrap; /* links não transbordam em mobile */
 }
 
-/* imagem da logo */
 #img1 {
-  height: clamp(40px, 5vw, 80px); /* diminui proporcionalmente */
+  height: clamp(30px, 5vw, 80px);
   width: auto;
 }
 
-/* links */
 .itensTopo {
   color: #fff;
   background-color: transparent;
-  padding: 0.3em 0.6em; /* proporcional */
-  font-size: inherit; /* herda do #menu */
+  padding: 0.3em 0.6em;
+  font-size: inherit;
 }
 
 .itensTopo:hover {
   color: #ffcc00;
 }
 
-/* search box */
+/* ── SEARCH BOX ── */
 .searchBox {
   position: relative;
   display: flex;
   align-items: center;
-  flex: 1; /* ocupa espaço proporcional */
-  min-width: 120px; /* não fica muito pequeno */
-}
-
-
-
-.searchBox .icon {
-  position: absolute;
-  right: 0.5rem;
-  pointer-events: none; /* clique passa pro input */
-}
-
-
-
-.Card1{
-  background-color: rgb(238, 237, 242, 08);
-  width: 85%;
-  height: 48rem;
-  margin-top: 1rem;
-  margin-left: 7.5%;
-  box-shadow: 0px 2px 10px 10px #1d1c1d45;
-  display: inline-block;
-  font-size: 2em;
-  padding: 2em;
-
-}
-
-
-
-.searchInput::placeholder {
-  color: #ffffff; /* cor que você quiser */
-  opacity: 1; /* garante que não fique transparente */
-}
-.searchBox {
-  position: relative;
-  width: 40rem;
+  width: clamp(160px, 40vw, 40rem); /* era 40rem fixo — transbordava */
 }
 
 .searchInput {
   width: 100%;
-  padding: 10px 40px 10px 15px; /* espaço AGORA à direita */
+  padding: 10px 40px 10px 15px;
   font-family: Pokemonfonte;
   border: 2px solid #ffcb05;
-  background-color: #305a95; /* azul Pokémon */
+  background-color: #305a95;
   outline: none;
-  margin-right: 12em;
+}
+
+.searchInput::placeholder {
+  color: #ffffff;
+  opacity: 1;
 }
 
 .icon {
   position: absolute;
-  left: 70%;/* agora fica na direita */
+  right: 10px; /* era left:70% — agora ancorado à direita, sempre alinhado */
   top: 50%;
   transform: translateY(-50%);
   color: rgb(238, 236, 236);
-  pointer-events: none; /* evita atrapalhar o clique no input */
+  pointer-events: none;
 }
 
-#img2{
- margin-left: 35%;
+/* ── CARD ── */
+.Card1 {
+  background-color: rgba(238, 237, 242, 0.8); /* era "08" inválido */
+  width: 90%;
+  max-width: 1200px;
+  height: auto; /* era 48rem fixo — agora cresce com o conteúdo */
+  min-height: 20rem;
+  margin: 1rem auto; /* auto centraliza horizontalmente */
+  box-shadow: 0px 2px 10px 10px #1d1c1d45;
+  display: block; /* era inline-block — problemático para centralizar */
+  font-size: clamp(1rem, 2vw, 2em);
+  position: relative;
+  padding: 25px 0;
 }
+
+/* ── BOTÕES ── */
 .buttons {
-  position: absolute;
-  bottom: 15%;
-  left: 77.5%;
-  width: 65%;
-  transform: translate(-57%, 0);
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap; /* botões quebram linha em mobile */
+  gap: 12px;
+  justify-content: center;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  /* removido: position absolute com left/transform mágicos */
 }
 
 .button {
-  width: 9em;
-  height: 5em;
-  padding: 1%;
+  width: clamp(7em, 20vw, 9em);
+  height: auto;
+  padding: 0.8em 1em;
   border: 2px solid #000;
   border-radius: 5px;
-  font-size: clamp(8px, 5vw, 1rem);
+  font-size: clamp(0.75rem, 2vw, 1rem);
   font-weight: 600;
   color: white;
   background-color: #444;
   box-shadow: -2px 3px 0 #222, -4px 6px 0 #000;
+  cursor: pointer;
 }
 
 .button:active {
   box-shadow: inset -4px 4px 0 #222;
-  font-size: 0.9rem;
 }
 
-#sub{
+/* ── ELEMENTOS COM MARGIN NEGATIVO (reescrever o layout é o ideal) ── */
+#img2 {
+  display: block;
+  margin: 0 auto;
+  width: 60%;
+ 
+}
+
+#imgpoke {
+  position: absolute;
+  top: 30%;
+  left: 48%;
+ 
+  transform: translateX(-50%);
+  height: 7em;
+  width: auto;
+}
+
+#sub {
+  position: absolute;
+  top: 57%;
+  left: 50%;
+  transform: translateX(-50%);
   color: #000;
   font-size: 0.6em;
-  margin-left: 41%;
-  margin-top: -20.5%;
+  text-align: center;
+  white-space: nowrap;
 }
 
-#imgpoke{
-  height: 6em;
-  margin-left: -22%;
-  margin-bottom: 18%;
+.buttons {
+  position: absolute;
+  bottom: 12%;
+  left: 47%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  width: 60%;
+}
 
- 
+.button {
+  width: clamp(6em, 18vw, 10em);
+  height: 90px;
+  padding: 0.6em 1em;
+  border: 2px solid #000;
+  border-radius: 5px;
+  font-size: clamp(0.7rem, 2vw, 1rem);
+  font-weight: 600;
+  color: white;
+  background-color: #444;
+  box-shadow: -2px 3px 0 #222, -4px 6px 0 #000;
+  cursor: pointer;
+}
+
+.button:active {
+  box-shadow: inset -4px 4px 0 #222;
+}
+
+
+
+/* ── MOBILE (até 768px) ── */
+@media (max-width: 768px) {
+  #navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.75rem 1rem;
+  }
+
+  .searchBox {
+    width: 100%;
+  }
+
+  .Card1 {
+    width: 95%;
+    padding: 1em;
+    font-size: 1rem;
+  }
+
+  #img2 {
+    width: 95%;
+  }
+
+  #imgpoke {
+    height: 7em;
+    top: 33%;
+  }
+
+  #sub {
+    font-size: 0.7em;
+    top: 57%
+  }
+
+  .buttons {
+    bottom: 8%;
+    gap: 10px;
+    width: 80%;
+  }
+
+  .button {
+    width: clamp(10em, 15vw, 12em);
+  }
+
+  #lupa{
+    right: 10%;
+  }
 }
